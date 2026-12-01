@@ -1,21 +1,25 @@
-# 安全星城 Cyber City
+# 安全星城 CTF
 
-一個仿遊戲大廳風格的資安教育網站，用互動情境練習辨識釣魚訊息、設定密碼、多因素驗證、個資保護和公共 Wi-Fi 安全。
+CTFd 風格的資安解題練習平台。玩家可建立帳號、瀏覽挑戰、提交 flag、查看個人解題進度與排行榜。挑戰目前涵蓋 Web、Crypto、Forensics、OSINT 和 Blue Team。
 
-網站沒有下注、付費抽獎、真實賭博或可兌換的虛擬貨幣。答題進度只存在使用者的瀏覽器。
+平台只用於資安教育，不提供下注或金錢交易。請只在授權環境中練習。
 
-## 本機執行
+## 本機使用
 
-需要 Python 3.9 或更新版本，不需要安裝額外套件：
+需要 Python 3.9 或更新版本，無需安裝額外套件：
 
 ```bash
 python3 app.py
 ```
 
-開啟 <http://127.0.0.1:8000>。本機 Python 服務提供 `GET /api/health`、`GET /api/missions` 和 `POST /api/answer`；前端會使用 API 驗證答案。
+開啟 <http://127.0.0.1:8000>。註冊和登入會使用 SQLite 儲存；密碼以 PBKDF2 雜湊，登入狀態使用 HttpOnly 工作階段 Cookie。首次註冊時，使用獨立的玩家名稱、電子郵件和至少 10 個字元的密碼。
 
-## 部署到 GitHub Pages
+本機 flag 設定檔位於 `instance/flags.json`，資料庫與設定檔都已加入 `.gitignore`。不要將正式賽事的 flag、帳號或密碼提交到 GitHub。
 
-GitHub Pages 只會執行靜態網站，不會執行 Python。網站前端因此也支援直接讀取 `missions.json` 並在瀏覽器判斷答案。到 GitHub 儲存庫的 **Settings → Pages → Build and deployment**，將來源設為 **Deploy from a branch**，選擇 `main` 的 `/(root)` 後儲存；之後推送更新就會自動發布。
+## GitHub Pages 與 Python 後端
 
-若需要在公開網站使用 Python API，請另外將 `app.py` 部署至可執行 Python 的主機，並調整前端 API 網址；目前 GitHub Pages 版本不需要 Python 服務即可完整遊玩。
+GitHub Pages 只會執行靜態前端，因此線上頁面可以展示挑戰列表和登入介面，但無法建立帳號、驗證 flag 或提供即時排行榜。這些功能要在執行 `app.py` 的 Python 主機上才能使用。
+
+若要公開後端，請使用獨立的 Python 主機，設定 `HOST=0.0.0.0`、`COOKIE_SECURE=1`，並透過主機的環境變數 `CTF_FLAGS_JSON` 設定各題 flag。服務須使用 HTTPS，且不要把 flag 寫入公開原始碼。GitHub Pages 前端目前需要與 Python API 同源；跨網域部署時還需設定 API 網址、Cookie 與 CSRF 防護。
+
+GitHub Pages 已設為從 `main` 分支根目錄發布。推送到 `main` 後會自動更新靜態網站。

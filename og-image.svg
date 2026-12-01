@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#131209"/>
+  <rect x="80" y="80" width="64" height="64" rx="14" fill="#181818" stroke="#a3f27b" stroke-width="2"/>
+  <text x="112" y="119" text-anchor="middle" fill="#a3f27b" font-family="monospace" font-size="20">SC</text>
+  <text x="168" y="111" fill="#f5f4ef" font-family="sans-serif" font-size="26" font-weight="700">安全星城</text>
+  <text x="168" y="140" fill="#96958b" font-family="monospace" font-size="14" letter-spacing="3">CYBER CITY // CTF</text>
+  <text x="80" y="300" fill="#f5f4ef" font-family="sans-serif" font-size="70" font-weight="700">線索就在眼前。</text>
+  <text x="80" y="390" fill="#b9cda9" font-family="sans-serif" font-size="62" font-weight="700">找到你的第一個 flag。</text>
+  <rect x="80" y="450" width="1040" height="1" fill="#313131"/>
+  <text x="80" y="500" fill="#a5a49a" font-family="monospace" font-size="17" letter-spacing="2">WEB · CRYPTO · FORENSICS · OSINT</text>
+  <text x="80" y="555" fill="#a3f27b" font-family="sans-serif" font-size="20">資安教育與解題練習平台</text>
+</svg>

@@ -1,0 +1,69 @@
+{
+  "challenges": [
+    {
+      "id": "domain-check",
+      "title": "一字之差",
+      "category": "Web",
+      "difficulty": "入門",
+      "points": 100,
+      "description": "兩個網址看起來很像，找出真正的網域名稱。",
+      "prompt": "收到一封信，通知你公司信箱即將停用，並附上一個仿冒登入頁。閱讀下方線索，確認網址中哪個部分才是實際網域，提交對應的 flag。",
+      "materials": ["郵件連結：https://account.example-support.net/login", "公司入口：https://login.example.org"],
+      "hint": "從網址由右往左看網域尾段。熟悉的品牌字樣也可能只是子網域或路徑。",
+      "icon": "⌕",
+      "color": "mint"
+    },
+    {
+      "id": "base64-note",
+      "title": "被編碼的便條",
+      "category": "Crypto",
+      "difficulty": "入門",
+      "points": 100,
+      "description": "解開一段 Base64 文字，分辨編碼和加密。",
+      "prompt": "研究員留下了一段 Base64 字串。將它解碼後，找出其中的 flag。這個練習說明了為什麼編碼不能取代加密。",
+      "materials": ["ZmxhZ3tiYXNlNjRfY2FuX2JlX3JlYWR9"],
+      "hint": "Base64 只是一種資料表示方式。使用本機解碼工具或瀏覽器 Console 的 atob 函式即可還原文字。",
+      "icon": "⌗",
+      "color": "violet"
+    },
+    {
+      "id": "log-trail",
+      "title": "登入紀錄裡的腳印",
+      "category": "Forensics",
+      "difficulty": "入門",
+      "points": 150,
+      "description": "從安全日誌找出重複嘗試登入的來源位址。",
+      "prompt": "分析這段模擬登入紀錄，找出在短時間內連續嘗試多組帳號的來源 IP，並提交這題的 flag。",
+      "materials": ["09:11:02 login failed user=alice ip=198.51.100.24", "09:11:05 login failed user=bob ip=203.0.113.77", "09:11:06 login failed user=admin ip=203.0.113.77", "09:11:09 login failed user=root ip=203.0.113.77", "09:12:41 login success user=alice ip=198.51.100.24"],
+      "hint": "比較每個來源 IP 的嘗試次數與時間間隔。這些位址是文件專用的示例範圍。",
+      "icon": "▤",
+      "color": "blue"
+    },
+    {
+      "id": "metadata-clue",
+      "title": "照片留下的線索",
+      "category": "OSINT",
+      "difficulty": "入門",
+      "points": 150,
+      "description": "檢視虛構活動照片的公開描述資料。",
+      "prompt": "安全團隊用一張完全虛構的活動照片示範中繼資料風險。讀取下方描述資料，指出哪個欄位透露了活動代號。",
+      "materials": ["File: meetup-demo.jpg", "Author: Cyber City Lab", "Comment: training_batch_07", "GPS: unavailable"],
+      "hint": "照片的描述欄位也可能被公開分享。這題資料純屬虛構，請勿嘗試查找真實個人的位置。",
+      "icon": "▧",
+      "color": "coral"
+    },
+    {
+      "id": "least-privilege",
+      "title": "權限盤點室",
+      "category": "Blue Team",
+      "difficulty": "初階",
+      "points": 200,
+      "description": "替模擬服務挑出符合最小權限原則的設定。",
+      "prompt": "一個只需要讀取公開文章的服務，卻拿到資料庫管理員權限。依照最小權限原則，判斷應先採取哪個行動。",
+      "materials": ["目前身分：db_admin", "實際需求：只讀取 articles 資料表", "目標：縮小程式遭入侵後可造成的影響"],
+      "hint": "權限只應涵蓋完成工作所需的資源與操作。先為服務建立用途單一的唯讀身分。",
+      "icon": "⌑",
+      "color": "gold"
+    }
+  ]
+}

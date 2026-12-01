@@ -3,83 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071a20" />
-    <meta name="description" content="安全星城：用輕鬆的闖關遊戲練習辨識網路詐騙、保護帳號與個人資料。無下注、無金錢獎勵。" />
-    <meta property="og:title" content="安全星城｜資安闖關" />
-    <meta property="og:description" content="進入任務機台，玩一關、學一招，讓自己的數位生活更安全。" />
-    <meta property="og:type" content="website" />
-    <title>安全星城｜資安闖關</title>
+    <meta name="theme-color" content="#131209" />
+    <meta name="description" content="安全星城是一個 CTF 風格的資安解題平台，透過解謎挑戰練習數位安全知識。" />
+    <meta property="og:title" content="安全星城 CTF｜資安解題平台" />
+    <meta property="og:description" content="觀察線索、找出 flag、一起練習資安。" />
+    <meta property="og:image" content="https://mackerhtrunm.github.io/cloud-draw/og-image.svg" />
+    <title>安全星城 CTF｜資安解題平台</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="style.css?v=1" />
-    <script src="app.js?v=1" defer></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script src="app.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要內容</a>
-    <div class="site-shell" id="top">
+    <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#top" aria-label="安全星城首頁">
-          <span class="brand-mark" aria-hidden="true">安</span>
-          <span class="brand-copy"><strong>安全星城</strong><small>CYBER CITY · DIGITAL ARCADE</small></span>
+        <a class="brand" href="#top" aria-label="安全星城 CTF 首頁">
+          <span class="brand-symbol" aria-hidden="true">SC</span>
+          <span class="brand-label"><strong>安全星城</strong><small>CYBER CITY <i>//</i> CTF</small></span>
         </a>
-        <nav class="top-nav" aria-label="主要導覽">
-          <a href="#missions">任務大廳</a>
-          <a href="#how-to-play">遊戲說明</a>
+        <nav class="main-nav" aria-label="主要導覽">
+          <a class="nav-link is-active" href="#challenges">挑戰</a>
+          <a class="nav-link" href="#scoreboard">排行榜</a>
+          <a class="nav-link" href="#about">遊戲說明</a>
         </nav>
-        <div class="safe-chip"><span aria-hidden="true"></span> 安全模式 ON</div>
+        <div class="account-area" id="account-area">
+          <button class="nav-login" id="open-login" type="button">登入</button>
+          <button class="nav-register" id="open-register" type="button">建立帳號</button>
+        </div>
       </header>
 
       <main id="main-content">
-        <section class="hero" aria-labelledby="hero-title">
+        <section class="hero" id="top" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="live-dot"></span> DIGITAL SAFETY ARCADE <span class="eyebrow-divider">/</span> 免費入場</p>
-            <h1 id="hero-title">歡迎來到<br /><span>安全星城</span></h1>
-            <p class="hero-description">每一關都是一個真實網路情境。選出安全做法，<br class="desktop-break" />升級你的防護力，把詐騙留在遊戲裡。</p>
-            <a class="primary-button" href="#missions">進入任務大廳 <span aria-hidden="true">↘</span></a>
-            <p class="no-gambling"><span aria-hidden="true">✳</span> 這裡不玩賭博：沒有下注、輸贏金錢或付費抽獎。</p>
+            <p class="eyebrow"><span class="online-dot"></span> 練習環境已開放 <span class="eyebrow-slash">/</span> 初階 CTF</p>
+            <h1 id="hero-title">線索就在眼前。<br /><span>找到你的第一個 flag。</span></h1>
+            <p class="hero-text">從網頁、密碼學到數位鑑識，挑選一題開始解。<br />每一次提交，都是一次資安思考練習。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#challenges">瀏覽所有挑戰 <span aria-hidden="true">↘</span></a>
+              <span class="hero-note">免費參與 <b>·</b> 不需要安裝工具</span>
+            </div>
           </div>
-          <div class="hero-art" aria-label="安全星城的霓虹城市插畫">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="moon"></div>
-            <div class="skyline skyline-back"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="skyline skyline-front"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="arcade-sign"><span>STAY</span><strong>SAFE</strong><small>PLAY SMART</small></div>
-            <div class="hero-lock" aria-hidden="true">⌑</div>
-            <div class="art-caption"><span>防護等級</span><strong>READY</strong><span class="art-meter"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="hero-console" aria-label="CTF 終端機插畫">
+            <div class="console-top"><span><i></i><i></i><i></i></span><span>secure-shell // challenge 001</span><span>•••</span></div>
+            <div class="console-body" aria-hidden="true">
+              <p><b>player@cybercity</b><span>:~$</span> inspect clue.bin</p>
+              <p class="console-muted">[+] Opening challenge environment...</p>
+              <p class="console-muted">[+] 3 clues detected</p>
+              <p><span class="console-green">&gt;</span> follow the evidence</p>
+              <p class="console-cursor">▌</p>
+            </div>
+            <div class="console-bottom"><span>SESSION STATUS</span><strong><i></i> READY</strong></div>
+            <span class="console-orbit orbit-a"></span><span class="console-orbit orbit-b"></span>
           </div>
-          <div class="hero-bottom"><span>五個任務區 · 隨時開始</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+          <div class="hero-meta"><span>WEB <i>·</i> CRYPTO <i>·</i> FORENSICS <i>·</i> OSINT</span><span>安全練習環境 <b>01 — 05</b></span></div>
         </section>
 
-        <section class="progress-strip" aria-label="你的學習進度">
-          <div class="progress-label"><span class="progress-icon" aria-hidden="true">✦</span><div><strong>你的防護進度</strong><small id="progress-caption">準備好開始第一個任務了嗎？</small></div></div>
-          <div class="progress-track" role="progressbar" aria-label="任務完成進度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progress-fill"></span></div>
-          <div class="progress-count"><strong id="progress-count">0</strong><span> / 5 關</span></div>
-          <button class="reset-progress" id="reset-progress" type="button">重設進度</button>
+        <section class="stats-row" aria-label="平台摘要">
+          <div><span class="stat-value" id="challenge-total">05</span><span class="stat-label">個練習挑戰</span></div>
+          <div><span class="stat-value">05</span><span class="stat-label">個入門領域</span></div>
+          <div><span class="stat-value stat-live"><i></i>LIVE</span><span class="stat-label">練習環境</span></div>
+          <p class="no-gambling"><span aria-hidden="true">✳</span> 這裡練資安，不玩賭博。沒有下注或金錢獎勵。</p>
         </section>
 
-        <section class="missions-section" id="missions" aria-labelledby="missions-title">
-          <div class="section-heading">
-            <div><p class="eyebrow section-eyebrow">CHOOSE YOUR MISSION <span>/</span> 01 — 05</p><h2 id="missions-title">今晚想練哪一招？</h2><p class="section-intro">挑一台任務機台，破解情境、帶走一個實用技巧。</p></div>
-            <div class="hall-open"><span></span> 任務大廳開放中</div>
+        <section class="challenge-section" id="challenges" aria-labelledby="challenge-heading">
+          <div class="section-head">
+            <div><p class="section-kicker">CHALLENGE BOARD <span>/</span> 任務清單</p><h2 id="challenge-heading">選一題開始解</h2><p class="section-copy">找到線索，提交正確的 flag，累積你的解題積分。</p></div>
+            <div class="board-tools"><label class="search-field"><span aria-hidden="true">⌕</span><input id="challenge-search" type="search" placeholder="搜尋挑戰" aria-label="搜尋挑戰" /></label><button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false">篩選 <span aria-hidden="true">⌄</span></button></div>
           </div>
-          <div class="machine-grid" id="machine-grid" aria-live="polite"></div>
+          <div class="category-filters" id="category-filters" aria-label="依類別篩選"></div>
+          <div class="challenge-table-wrap">
+            <table class="challenge-table">
+              <thead><tr><th scope="col">挑戰名稱</th><th scope="col">類別</th><th scope="col">難度</th><th scope="col">分數</th><th scope="col">狀態</th></tr></thead>
+              <tbody id="challenge-list"><tr><td colspan="5" class="table-loading">載入挑戰清單中…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="empty-state" hidden>沒有符合條件的挑戰，試試其他搜尋詞或類別。</p>
         </section>
 
-        <section class="lesson-section" id="how-to-play" aria-labelledby="lesson-title">
-          <div class="lesson-heading"><p class="eyebrow">PLAY WITH PURPOSE <span>/</span> 你會學到</p><h2 id="lesson-title">好玩一點，<em>安全多一點。</em></h2><p>把資安知識放進日常選擇裡，遇到可疑狀況時，就知道下一步怎麼做。</p></div>
-          <div class="lesson-points">
-            <article><span class="lesson-num">01</span><div><h3>看懂可疑訊號</h3><p>從寄件地址、網址和急迫語氣，發現釣魚訊息的破綻。</p></div></article>
-            <article><span class="lesson-num">02</span><div><h3>守住帳號入口</h3><p>練習建立不同密碼，並為重要帳號開啟多因素驗證。</p></div></article>
-            <article><span class="lesson-num">03</span><div><h3>保護自己的資料</h3><p>學會在公共網路與社群平台上，少分享、先確認。</p></div></article>
+        <section class="scoreboard-section" id="scoreboard" aria-labelledby="scoreboard-heading">
+          <div class="section-head scoreboard-head">
+            <div><p class="section-kicker">PLAYER RANKING <span>/</span> 排行榜</p><h2 id="scoreboard-heading">解題者排行</h2><p class="section-copy">依照解題分數排序，同分時先完成者優先。</p></div>
+            <span class="scoreboard-live"><i></i> 即時更新</span>
           </div>
+          <div class="scoreboard-wrap"><table class="scoreboard-table"><thead><tr><th scope="col">排名</th><th scope="col">解題者</th><th scope="col">通過題數</th><th scope="col">積分</th></tr></thead><tbody id="scoreboard-list"><tr><td colspan="4" class="table-loading">載入排行榜中…</td></tr></tbody></table></div>
+          <p class="scoreboard-footnote" id="scoreboard-note">登入並完成挑戰後，你的積分會出現在排行榜。</p>
         </section>
-        <section class="closing-banner"><span class="closing-star" aria-hidden="true">✳</span><p>真正的好運，是每次上網都多一分警覺。</p><a href="#missions">再挑一個任務</a></section>
+
+        <section class="tagline-section" id="about" aria-label="解題原則"><p>觀察細節。<span>驗證線索。</span><strong>守住安全。</strong></p><span class="tagline-caption">LEARN BY SOLVING <i>//</i> PLAY FAIR</span></section>
       </main>
-      <footer class="footer"><a class="footer-brand" href="#top">安全星城 <span>CYBER CITY</span></a><p>本網站為資安教育遊戲，不提供賭博或任何金錢交易。任務答題與進度儲存在你的瀏覽器。</p><span>© 2026 安全星城</span></footer>
+      <footer class="footer"><a class="footer-brand" href="#top">安全星城 <small>CYBER CITY CTF</small></a><p>資安教育與練習平台，不提供下注或金錢交易。請只在授權環境中練習。</p><span>© 2026 安全星城</span></footer>
     </div>
 
-    <dialog class="mission-dialog" id="mission-dialog" aria-labelledby="dialog-title">
-      <form method="dialog"><button class="dialog-close" aria-label="關閉任務">×</button></form>
-      <div class="dialog-content" id="dialog-content"></div>
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="關閉視窗">×</button></form>
+      <div class="auth-panel" id="auth-panel"></div>
+    </dialog>
+    <dialog class="challenge-dialog" id="challenge-dialog" aria-labelledby="challenge-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="關閉挑戰">×</button></form>
+      <div class="challenge-detail" id="challenge-detail"></div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
