@@ -1,224 +1,194 @@
-const defaultPeople = [];
-const STORAGE_KEY = "leaf-draw-v4";
-const peopleList = document.querySelector("#people-list");
-const historyList = document.querySelector("#history-list");
-const peopleCount = document.querySelector("#people-count");
-const resultName = document.querySelector("#result-name");
-const resultCaption = document.querySelector("#result-caption");
-const resultKicker = document.querySelector("#result-kicker");
-const resultCard = document.querySelector(".result-panel");
-const drawButton = document.querySelector("#draw-button");
-const drawButtonLabel = document.querySelector("#draw-button-label");
+const DATA_URL = "missions.json";
+const STORAGE_KEY = "cyber-city-progress-v1";
+const grid = document.querySelector("#machine-grid");
+const dialog = document.querySelector("#mission-dialog");
+const dialogContent = document.querySelector("#dialog-content");
 const toast = document.querySelector("#toast");
+const progressBar = document.querySelector(".progress-track");
+const progressFill = document.querySelector("#progress-fill");
+const progressCount = document.querySelector("#progress-count");
+const progressCaption = document.querySelector("#progress-caption");
+const machineIcons = ["✉", "⌑", "◈", "⌁", "◎"];
+const colors = ["mint", "violet", "blue", "coral", "gold"];
+let missions = [];
+let completed = loadProgress();
+let activeMission = null;
+let questionIndex = 0;
+let answered = false;
+let apiAvailable = false;
 
-let state = loadState();
-let drawing = false;
-let toastTimer;
-
-function loadState() {
+function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved && Array.isArray(saved.people) && Array.isArray(saved.history)) {
-      return { people: saved.people.filter((name) => typeof name === "string"), history: saved.history.slice(0, 8) };
-    }
-  } catch { /* Continue with an empty list when browser storage is unavailable. */ }
-  return { people: [...defaultPeople], history: [] };
+    return Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : [];
+  } catch { return []; }
 }
 
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* The draw still works without browser storage. */ }
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); } catch { /* Progress still works for this visit. */ }
 }
 
-function renderPeople() {
-  peopleCount.textContent = String(state.people.length).padStart(2, "0");
-  peopleList.replaceChildren();
-  if (!state.people.length) {
-    const empty = document.createElement("div");
-    empty.className = "list-empty";
-    const title = document.createElement("p");
-    title.className = "list-empty-title title-4";
-    title.textContent = "名單目前是空的";
-    const copy = document.createElement("p");
-    copy.className = "list-empty-copy body-6";
-    copy.textContent = "加入自願參與者後，即可抽出本輪代表。";
-    empty.append(title, copy);
-    peopleList.append(empty);
-    return;
-  }
-
-  state.people.forEach((name, index) => {
-    const row = document.createElement("div");
-    row.className = "person-row";
-    const avatar = document.createElement("span");
-    avatar.className = "person-avatar caption-4";
-    avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = name.trim().slice(0, 1) || "LD";
-    const label = document.createElement("span");
-    label.className = "person-name title-4";
-    label.textContent = name;
-    const number = document.createElement("span");
-    number.className = "person-index caption-5";
-    number.textContent = String(index + 1).padStart(2, "0");
-    const remove = document.createElement("button");
-    remove.className = "remove-person button-sm";
-    remove.type = "button";
-    remove.setAttribute("aria-label", `移除 ${name}`);
-    remove.textContent = "×";
-    remove.addEventListener("click", () => {
-      state.people.splice(index, 1);
-      saveState();
-      renderPeople();
-      showToast(`已將 ${name} 移出派對名單。`);
-    });
-    row.append(avatar, label, number, remove);
-    peopleList.append(row);
+function updateProgress() {
+  const count = Math.min(completed.length, missions.length);
+  progressCount.textContent = String(count);
+  progressBar.setAttribute("aria-valuemax", String(missions.length));
+  progressBar.setAttribute("aria-valuenow", String(count));
+  progressFill.style.width = missions.length ? `${count / missions.length * 100}%` : "0%";
+  progressCaption.textContent = count === missions.length && count > 0
+    ? "太好了！所有任務都完成了，安全習慣也跟著升級。"
+    : count > 0 ? `已完成 ${count} 個任務，繼續累積日常防護力。` : "準備好開始第一個任務了嗎？";
+  grid.querySelectorAll(".machine-card").forEach((card) => {
+    const done = completed.includes(card.dataset.missionId);
+    card.classList.toggle("is-complete", done);
+    const status = card.querySelector(".machine-status");
+    if (status) status.textContent = done ? "已通關" : "開始任務";
   });
 }
 
-function renderHistory() {
-  historyList.replaceChildren();
-  if (!state.history.length) {
-    const empty = document.createElement("li");
-    empty.className = "history-empty body-6";
-    empty.textContent = "還沒有抽籤紀錄。";
-    historyList.append(empty);
-    return;
-  }
-  state.history.forEach((entry, index) => {
-    const row = document.createElement("li");
-    row.className = "history-item";
-    const number = document.createElement("span");
-    number.className = "history-number caption-5";
-    number.textContent = String(state.history.length - index).padStart(2, "0");
-    const name = document.createElement("span");
-    name.className = "history-name title-4";
-    name.textContent = entry.name;
-    const time = document.createElement("time");
-    time.className = "history-time caption-5";
-    time.textContent = entry.time;
-    row.append(number, name, time);
-    historyList.append(row);
+function renderMissions() {
+  grid.replaceChildren();
+  missions.forEach((mission, index) => {
+    const card = document.createElement("article");
+    card.className = `machine-card ${colors[index % colors.length]}`;
+    card.dataset.missionId = mission.id;
+    const button = document.createElement("button");
+    button.className = "machine-button";
+    button.type = "button";
+    button.setAttribute("aria-label", `${mission.title}：${mission.description}`);
+    const head = document.createElement("div"); head.className = "machine-head";
+    const tag = document.createElement("span"); tag.className = "machine-tag"; tag.textContent = mission.tag;
+    const status = document.createElement("span"); status.className = "machine-status"; status.textContent = "開始任務";
+    head.append(tag, status);
+    const screen = document.createElement("div"); screen.className = "machine-screen";
+    const art = document.createElement("span"); art.className = "machine-art"; art.setAttribute("aria-hidden", "true"); art.textContent = machineIcons[index % machineIcons.length];
+    const screenName = document.createElement("span"); screenName.className = "screen-name"; screenName.textContent = mission.screen;
+    const screenLight = document.createElement("span"); screenLight.className = "screen-light"; screenLight.setAttribute("aria-hidden", "true");
+    screen.append(art, screenName, screenLight);
+    const title = document.createElement("h3"); title.className = "machine-title"; title.textContent = mission.title;
+    const desc = document.createElement("p"); desc.className = "machine-description"; desc.textContent = mission.description;
+    const bottom = document.createElement("span"); bottom.className = "machine-enter";
+    const enterLabel = document.createElement("span"); enterLabel.textContent = "進入機台";
+    const enterIcon = document.createElement("b"); enterIcon.setAttribute("aria-hidden", "true"); enterIcon.textContent = "↗";
+    bottom.append(enterLabel, enterIcon);
+    button.append(head, screen, title, desc, bottom);
+    button.addEventListener("click", () => startMission(mission));
+    card.append(button);
+    grid.append(card);
   });
+  updateProgress();
 }
 
+function startMission(mission) {
+  activeMission = mission;
+  questionIndex = 0;
+  answered = false;
+  renderQuestion();
+  dialog.showModal();
+}
+
+function renderQuestion() {
+  const question = activeMission.questions[questionIndex];
+  dialogContent.replaceChildren();
+  const eyebrow = document.createElement("p"); eyebrow.className = "dialog-eyebrow"; eyebrow.textContent = `${activeMission.tag} / 安全判斷`;
+  const title = document.createElement("h2"); title.id = "dialog-title"; title.textContent = activeMission.title;
+  const count = document.createElement("p"); count.className = "question-count"; count.textContent = `情境 ${questionIndex + 1} / ${activeMission.questions.length}`;
+  const prompt = document.createElement("p"); prompt.className = "question-prompt"; prompt.textContent = question.prompt;
+  const options = document.createElement("div"); options.className = "answer-options"; options.setAttribute("role", "group"); options.setAttribute("aria-label", "選擇你的做法");
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button"); button.className = "answer-option"; button.type = "button";
+    const key = document.createElement("span"); key.className = "option-key"; key.textContent = String.fromCharCode(65 + index);
+    const label = document.createElement("span"); label.textContent = option;
+    button.append(key, label); button.addEventListener("click", () => chooseAnswer(index, question, button)); options.append(button);
+  });
+  const feedback = document.createElement("div"); feedback.className = "answer-feedback"; feedback.id = "answer-feedback"; feedback.setAttribute("aria-live", "polite");
+  dialogContent.append(eyebrow, title, count, prompt, options, feedback);
+}
+
+async function chooseAnswer(selected, question, selectedButton) {
+  if (answered) return;
+  answered = true;
+  const options = [...dialogContent.querySelectorAll(".answer-option")];
+  options.forEach((button) => { button.disabled = true; });
+  let correct = selected === question.answer;
+  let explanation = question.explanation;
+  if (apiAvailable) {
+    try {
+      const response = await fetch("api/answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ missionId: activeMission.id, questionIndex, answer: selected }),
+      });
+      if (response.ok) {
+        const result = await response.json();
+        correct = result.correct;
+        explanation = result.explanation;
+      }
+    } catch { /* Keep local answer checking if the local API becomes unavailable. */ }
+  }
+  options[question.answer].classList.add("is-correct");
+  if (!correct) selectedButton.classList.add("is-incorrect");
+  const feedback = dialogContent.querySelector("#answer-feedback");
+  const heading = document.createElement("strong"); heading.textContent = correct ? "判斷正確" : "再記住這個線索";
+  const explanationText = document.createElement("p"); explanationText.textContent = explanation;
+  const next = document.createElement("button"); next.className = "primary-button feedback-button"; next.type = "button";
+  const isLast = questionIndex === activeMission.questions.length - 1;
+  next.textContent = correct ? (isLast ? "完成任務" : "下一個情境") : "再試一次";
+  next.addEventListener("click", () => {
+    if (!correct) { answered = false; renderQuestion(); }
+    else if (isLast) finishMission();
+    else { questionIndex += 1; answered = false; renderQuestion(); }
+  });
+  feedback.classList.add(correct ? "feedback-correct" : "feedback-review");
+  feedback.append(heading, explanationText, next);
+  feedback.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function finishMission() {
+  if (!completed.includes(activeMission.id)) completed.push(activeMission.id);
+  saveProgress();
+  updateProgress();
+  dialogContent.replaceChildren();
+  const icon = document.createElement("div"); icon.className = "finish-icon"; icon.setAttribute("aria-hidden", "true"); icon.textContent = "✦";
+  const eyebrow = document.createElement("p"); eyebrow.className = "dialog-eyebrow"; eyebrow.textContent = "MISSION CLEAR";
+  const title = document.createElement("h2"); title.id = "dialog-title"; title.textContent = "任務完成！";
+  const copy = document.createElement("p"); copy.className = "finish-copy"; copy.textContent = activeMission.takeaway;
+  const close = document.createElement("button"); close.className = "primary-button feedback-button"; close.type = "button"; close.textContent = "回到任務大廳"; close.addEventListener("click", () => dialog.close());
+  dialogContent.append(icon, eyebrow, title, copy, close);
+  showToast(`已通過「${activeMission.title}」，新知識已收入你的防護力。`);
+}
+
+let toastTimer;
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("is-visible");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3000);
 }
 
-function addPerson(rawName) {
-  const name = rawName.trim();
-  if (!name) return false;
-  if (state.people.some((person) => person.toLocaleLowerCase() === name.toLocaleLowerCase())) {
-    showToast("這個名字已在派對名單中。");
-    return false;
+document.querySelector("#reset-progress").addEventListener("click", () => {
+  completed = [];
+  saveProgress();
+  updateProgress();
+  showToast("任務進度已重設。準備好再出發！");
+});
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+
+async function init() {
+  try {
+    try {
+      const health = await fetch("api/health");
+      apiAvailable = health.ok;
+    } catch { apiAvailable = false; }
+    const response = await fetch(apiAvailable ? "api/missions" : DATA_URL);
+    if (!response.ok) throw new Error("missions unavailable");
+    missions = await response.json();
+    if (!Array.isArray(missions) || !missions.length) throw new Error("empty missions");
+    completed = completed.filter((id) => missions.some((mission) => mission.id === id));
+    renderMissions();
+  } catch {
+    grid.innerHTML = '<p class="load-error">任務暫時無法載入，請重新整理頁面再試一次。</p>';
   }
-  state.people.push(name);
-  saveState();
-  renderPeople();
-  showToast(`已加入 ${name}。`);
-  return true;
 }
-
-function randomIndex(length) {
-  if (globalThis.crypto?.getRandomValues) {
-    const limit = Math.floor(0x100000000 / length) * length;
-    const value = new Uint32Array(1);
-    do { crypto.getRandomValues(value); } while (value[0] >= limit);
-    return value[0] % length;
-  }
-  return Math.floor(Math.random() * length);
-}
-
-function draw() {
-  if (drawing) return;
-  if (!state.people.length) {
-    showToast("名單是空的，請先加入自願參與者。");
-    document.querySelector("#name-input").focus();
-    return;
-  }
-
-  drawing = true;
-  drawButton.disabled = true;
-  drawButtonLabel.textContent = "抽籤中";
-  resultCard.classList.remove("is-winner");
-  resultCard.classList.add("is-drawing");
-  resultKicker.textContent = "抽籤進行中";
-  resultCaption.textContent = "正在隨機抽選。";
-
-  let flickers = 0;
-  const interval = setInterval(() => {
-    resultName.textContent = state.people[randomIndex(state.people.length)];
-    flickers += 1;
-    if (flickers >= 8) {
-      clearInterval(interval);
-      const winner = state.people[randomIndex(state.people.length)];
-      resultName.textContent = winner;
-      resultKicker.textContent = "本輪結果";
-      resultCaption.textContent = "結果只是遊戲，任何人都可以跳過。";
-      resultCard.classList.remove("is-drawing");
-      resultCard.classList.add("is-winner");
-      state.history.unshift({ name: winner, time: new Intl.DateTimeFormat("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()) });
-      state.history = state.history.slice(0, 8);
-      saveState();
-      renderHistory();
-      showToast(`本輪代表：${winner}。結果只是遊戲。`);
-      drawButton.disabled = false;
-      drawButtonLabel.textContent = "再次抽出代表";
-      drawing = false;
-    }
-  }, 90);
-}
-
-document.querySelector("#add-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const input = document.querySelector("#name-input");
-  if (addPerson(input.value)) input.value = "";
-  input.focus();
-});
-
-drawButton.addEventListener("click", draw);
-document.querySelector("#clear-history").addEventListener("click", () => {
-  if (!state.history.length) return showToast("目前沒有抽籤紀錄。");
-  state.history = [];
-  saveState();
-  renderHistory();
-  showToast("抽籤紀錄已清除。");
-});
-document.querySelector("#reset-button").addEventListener("click", () => {
-  state = { people: [...defaultPeople], history: [] };
-  saveState();
-  renderPeople();
-  renderHistory();
-  resultName.textContent = "等待抽籤";
-  resultKicker.textContent = "本輪抽選";
-  resultCaption.textContent = "加入願意參與的人，再開始抽選。";
-  resultCard.classList.remove("is-winner", "is-drawing");
-  drawButton.disabled = false;
-  drawButtonLabel.textContent = "抽出本輪代表";
-  showToast("名單與紀錄已重設。");
-});
-document.addEventListener("keydown", (event) => {
-  if (event.code !== "Space" || event.repeat || event.target.matches("input, textarea, button")) return;
-  event.preventDefault();
-  draw();
-});
-
-renderPeople();
-renderHistory();
-
-const revealTokens = document.querySelectorAll(".reveal-token");
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.5, rootMargin: "0px 0px -10% 0px" });
-  revealTokens.forEach((token) => revealObserver.observe(token));
-} else {
-  revealTokens.forEach((token) => token.classList.add("is-visible"));
-}
+init();

@@ -3,94 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#131209" />
-    <meta name="description" content="大麻派對抽籤工具。整理自願參與者，隨機抽出本輪代表；參與與否由每個人自行決定。" />
-    <meta property="og:title" content="大麻派對抽籤" />
-    <meta property="og:description" content="整理自願參與者，隨機抽出本輪代表。" />
+    <meta name="theme-color" content="#071a20" />
+    <meta name="description" content="安全星城：用輕鬆的闖關遊戲練習辨識網路詐騙、保護帳號與個人資料。無下注、無金錢獎勵。" />
+    <meta property="og:title" content="安全星城｜資安闖關" />
+    <meta property="og:description" content="進入任務機台，玩一關、學一招，讓自己的數位生活更安全。" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://mackerhtrunm.github.io/cloud-draw/og-image.svg" />
-    <title>大麻派對抽籤</title>
+    <title>安全星城｜資安闖關</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=4" />
-    <script src="app.js?v=4" defer></script>
+    <link rel="stylesheet" href="style.css?v=1" />
+    <script src="app.js?v=1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要內容</a>
-    <div class="app-shell" id="top">
+    <div class="site-shell" id="top">
       <header class="topbar">
-        <a class="brand title-4" href="#top" aria-label="回到大麻派對抽籤首頁">
-          <span class="brand-mark" aria-hidden="true">LD</span>
-          <span>Leaf / Draw</span>
+        <a class="brand" href="#top" aria-label="安全星城首頁">
+          <span class="brand-mark" aria-hidden="true">安</span>
+          <span class="brand-copy"><strong>安全星城</strong><small>CYBER CITY · DIGITAL ARCADE</small></span>
         </a>
-        <p class="top-note caption-4">娛樂抽籤　·　18+</p>
+        <nav class="top-nav" aria-label="主要導覽">
+          <a href="#missions">任務大廳</a>
+          <a href="#how-to-play">遊戲說明</a>
+        </nav>
+        <div class="safe-chip"><span aria-hidden="true"></span> 安全模式 ON</div>
       </header>
 
       <main id="main-content">
-        <section class="game-layout" aria-labelledby="page-title">
-          <div class="intro-column">
-            <p class="eyebrow caption-4">派對抽籤　／　01</p>
-            <h1 id="page-title" class="heading-1">大麻派對<br /><span class="heading-gradient">抽籤</span></h1>
-            <p class="intro-copy body-6">整理自願參與的名單，隨機抽出本輪代表。<br />抽籤結果只是遊戲，每個人都可以跳過。</p>
-            <p class="privacy-note caption-4">名單與紀錄只存在目前瀏覽器。</p>
-
-            <div class="result-panel" aria-live="polite" aria-atomic="true">
-              <p class="result-label caption-4" id="result-kicker">本輪抽選</p>
-              <p class="result-name heading-3" id="result-name">等待抽籤</p>
-              <p class="result-caption body-6" id="result-caption">加入願意參與的人，再開始抽選。</p>
-            </div>
-
-            <button class="draw-button button-md" id="draw-button" type="button">
-              <span id="draw-button-label">抽出本輪代表</span>
-              <span class="draw-button-hint caption-5">Space</span>
-            </button>
-            <p class="draw-footnote caption-4">抽到代表不等於有義務參與。</p>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> DIGITAL SAFETY ARCADE <span class="eyebrow-divider">/</span> 免費入場</p>
+            <h1 id="hero-title">歡迎來到<br /><span>安全星城</span></h1>
+            <p class="hero-description">每一關都是一個真實網路情境。選出安全做法，<br class="desktop-break" />升級你的防護力，把詐騙留在遊戲裡。</p>
+            <a class="primary-button" href="#missions">進入任務大廳 <span aria-hidden="true">↘</span></a>
+            <p class="no-gambling"><span aria-hidden="true">✳</span> 這裡不玩賭博：沒有下注、輸贏金錢或付費抽獎。</p>
           </div>
-
-          <aside class="people-panel" aria-labelledby="people-title">
-            <div class="panel-head">
-              <div>
-                <p class="eyebrow caption-4">參與者　／　02</p>
-                <h2 id="people-title" class="heading-5">派對名單 <span id="people-count" class="count caption-4">00</span></h2>
-              </div>
-              <button class="text-button button-sm" id="clear-history" type="button" title="清除抽籤紀錄">清除紀錄</button>
-            </div>
-
-            <form class="add-form" id="add-form">
-              <label class="sr-only" for="name-input">參與者名字</label>
-              <input class="name-input body-6" id="name-input" name="name" type="text" maxlength="24" placeholder="輸入自願參與者" autocomplete="off" required />
-              <button class="add-button button-sm" type="submit">加入</button>
-            </form>
-            <div class="people-list" id="people-list" aria-label="參與抽籤的人"></div>
-
-            <div class="panel-rule"></div>
-            <div class="history-head">
-              <h3 class="title-3">抽籤紀錄</h3>
-              <span class="history-label caption-5">Draw history</span>
-            </div>
-            <ol class="history-list" id="history-list">
-              <li class="history-empty body-6">還沒有抽籤紀錄。</li>
-            </ol>
-            <button class="reset-button button-sm" id="reset-button" type="button">重新開始</button>
-          </aside>
+          <div class="hero-art" aria-label="安全星城的霓虹城市插畫">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="moon"></div>
+            <div class="skyline skyline-back"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="skyline skyline-front"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="arcade-sign"><span>STAY</span><strong>SAFE</strong><small>PLAY SMART</small></div>
+            <div class="hero-lock" aria-hidden="true">⌑</div>
+            <div class="art-caption"><span>防護等級</span><strong>READY</strong><span class="art-meter"><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <div class="hero-bottom"><span>五個任務區 · 隨時開始</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
         </section>
 
-        <section class="tagline-section" aria-label="參與原則">
-          <h2 class="tagline heading-2">
-            <span class="reveal-token reveal-1">隨機只負責</span><span class="reveal-token reveal-2">抽選結果。</span><br />
-            <span class="reveal-token reveal-3">參與始終</span><span class="reveal-token reveal-4">由你決定。</span>
-          </h2>
-          <p class="tagline-note body-6">僅限符合當地法律與年齡限制的成年人，自願參與。</p>
+        <section class="progress-strip" aria-label="你的學習進度">
+          <div class="progress-label"><span class="progress-icon" aria-hidden="true">✦</span><div><strong>你的防護進度</strong><small id="progress-caption">準備好開始第一個任務了嗎？</small></div></div>
+          <div class="progress-track" role="progressbar" aria-label="任務完成進度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <div class="progress-count"><strong id="progress-count">0</strong><span> / 5 關</span></div>
+          <button class="reset-progress" id="reset-progress" type="button">重設進度</button>
         </section>
+
+        <section class="missions-section" id="missions" aria-labelledby="missions-title">
+          <div class="section-heading">
+            <div><p class="eyebrow section-eyebrow">CHOOSE YOUR MISSION <span>/</span> 01 — 05</p><h2 id="missions-title">今晚想練哪一招？</h2><p class="section-intro">挑一台任務機台，破解情境、帶走一個實用技巧。</p></div>
+            <div class="hall-open"><span></span> 任務大廳開放中</div>
+          </div>
+          <div class="machine-grid" id="machine-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="lesson-section" id="how-to-play" aria-labelledby="lesson-title">
+          <div class="lesson-heading"><p class="eyebrow">PLAY WITH PURPOSE <span>/</span> 你會學到</p><h2 id="lesson-title">好玩一點，<em>安全多一點。</em></h2><p>把資安知識放進日常選擇裡，遇到可疑狀況時，就知道下一步怎麼做。</p></div>
+          <div class="lesson-points">
+            <article><span class="lesson-num">01</span><div><h3>看懂可疑訊號</h3><p>從寄件地址、網址和急迫語氣，發現釣魚訊息的破綻。</p></div></article>
+            <article><span class="lesson-num">02</span><div><h3>守住帳號入口</h3><p>練習建立不同密碼，並為重要帳號開啟多因素驗證。</p></div></article>
+            <article><span class="lesson-num">03</span><div><h3>保護自己的資料</h3><p>學會在公共網路與社群平台上，少分享、先確認。</p></div></article>
+          </div>
+        </section>
+        <section class="closing-banner"><span class="closing-star" aria-hidden="true">✳</span><p>真正的好運，是每次上網都多一分警覺。</p><a href="#missions">再挑一個任務</a></section>
       </main>
-
-      <footer class="footer">
-        <p class="footer-note caption-5">此頁不提供取得或使用建議。名單不會傳送到伺服器。</p>
-        <p class="footer-brand caption-5">Leaf / Draw　·　2026</p>
-      </footer>
+      <footer class="footer"><a class="footer-brand" href="#top">安全星城 <span>CYBER CITY</span></a><p>本網站為資安教育遊戲，不提供賭博或任何金錢交易。任務答題與進度儲存在你的瀏覽器。</p><span>© 2026 安全星城</span></footer>
     </div>
-    <div class="toast caption-4" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="mission-dialog" id="mission-dialog" aria-labelledby="dialog-title">
+      <form method="dialog"><button class="dialog-close" aria-label="關閉任務">×</button></form>
+      <div class="dialog-content" id="dialog-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

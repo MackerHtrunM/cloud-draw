@@ -1,16 +1,21 @@
-# 大麻派對抽籤
+# 安全星城 Cyber City
 
-以繁體中文呈現的大麻派對抽籤工具。使用原生 HTML、CSS 和 JavaScript，沒有建置步驟。抽籤只是遊戲結果，不代表必須參與；僅供符合當地法律與年齡限制的成年人自願使用。
+一個仿遊戲大廳風格的資安教育網站，用互動情境練習辨識釣魚訊息、設定密碼、多因素驗證、個資保護和公共 Wi-Fi 安全。
 
-## 功能
+網站沒有下注、付費抽獎、真實賭博或可兌換的虛擬貨幣。答題進度只存在使用者的瀏覽器。
 
-- 新增與移除參與者
-- 隨機抽出一位本輪代表，並顯示最近抽籤紀錄
-- 名單與紀錄只儲存在目前瀏覽器的 localStorage
-- 支援空白鍵抽籤、手機版版面與減少動態效果偏好
+## 本機執行
 
-抽籤只提供隨機結果，不代表任何人必須參與。名單不會傳送到伺服器。
+需要 Python 3.9 或更新版本，不需要安裝額外套件：
 
-## GitHub Pages
+```bash
+python3 app.py
+```
 
-此專案是靜態網站。將 repo 的 GitHub Pages source 設為 **Deploy from a branch**，選擇 `main` 分支的 `/ (root)` 資料夾即可發布。
+開啟 <http://127.0.0.1:8000>。本機 Python 服務提供 `GET /api/health`、`GET /api/missions` 和 `POST /api/answer`；前端會使用 API 驗證答案。
+
+## 部署到 GitHub Pages
+
+GitHub Pages 只會執行靜態網站，不會執行 Python。網站前端因此也支援直接讀取 `missions.json` 並在瀏覽器判斷答案。到 GitHub 儲存庫的 **Settings → Pages → Build and deployment**，將來源設為 **Deploy from a branch**，選擇 `main` 的 `/(root)` 後儲存；之後推送更新就會自動發布。
+
+若需要在公開網站使用 Python API，請另外將 `app.py` 部署至可執行 Python 的主機，並調整前端 API 網址；目前 GitHub Pages 版本不需要 Python 服務即可完整遊玩。
