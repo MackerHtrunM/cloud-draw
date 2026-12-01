@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101611" />
+    <meta name="theme-color" content="#111411" />
     <meta name="description" content="以大麻葉為主題的自願派對抽籤小工具；抽籤結果只是遊戲，不代表必須使用。" />
     <title>葉派對 Leaf Draw</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script src="app.js?v=2" defer></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="app.js?v=3" defer></script>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="葉派對首頁">
-          <span class="brand-mark" aria-hidden="true">✿</span>
-          <span>LEAF<span class="brand-light">DRAW</span></span>
+          <span class="brand-mark" aria-hidden="true">LD</span>
+          <span>LEAF<span class="brand-light"> / DRAW</span></span>
         </a>
         <span class="top-note"><span class="live-dot"></span> JUST FOR FUN · 18+</span>
       </header>
@@ -25,12 +25,10 @@
       <section class="game-layout" id="top" aria-labelledby="page-title">
         <div class="intro-column">
           <p class="eyebrow"><span>01</span> LEAF PARTY RANDOMIZER</p>
-          <h1 id="page-title">大麻派對<br /><span>抽籤輪盤</span><span class="title-star" aria-hidden="true">✳</span></h1>
+          <h1 id="page-title">大麻派對<br /><span>抽籤輪盤</span></h1>
           <p class="intro-copy">把自願參與的名字放進名單，交給一點點隨機。<br />抽出本輪代表；結果只是遊戲，任何人都可以跳過。</p>
 
           <div class="draw-stage" aria-live="polite" aria-atomic="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
             <div class="leaf-card" id="result-card">
               <span class="card-kicker" id="result-kicker">YOUR LEAF PICK</span>
               <svg class="cannabis-leaf" aria-hidden="true" viewBox="0 0 100 100" role="presentation">
@@ -40,13 +38,9 @@
               <span class="result-name" id="result-name">準備好了嗎？</span>
               <span class="result-caption" id="result-caption">本輪代表即將揭曉</span>
             </div>
-            <span class="spark spark-a" aria-hidden="true">✦</span>
-            <span class="spark spark-b" aria-hidden="true">·</span>
-            <span class="spark spark-c" aria-hidden="true">✧</span>
           </div>
 
           <button class="draw-button" id="draw-button" type="button">
-            <span class="draw-button-icon" aria-hidden="true">✳</span>
             <span id="draw-button-label">抽一位代表</span>
             <span class="draw-button-hint">SPACE</span>
           </button>
@@ -71,13 +65,13 @@
 
           <div class="panel-rule"></div>
           <div class="history-head">
-            <h3>最近抽籤 <span aria-hidden="true">↘</span></h3>
+            <h3>最近抽籤</h3>
             <span class="history-label">DRAW LOG</span>
           </div>
           <ol class="history-list" id="history-list">
             <li class="history-empty">抽過的名字會出現在這裡</li>
           </ol>
-          <button class="reset-button" id="reset-button" type="button">↺　重新開始</button>
+          <button class="reset-button" id="reset-button" type="button">重新開始</button>
         </aside>
       </section>
 
