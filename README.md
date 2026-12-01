@@ -13,4 +13,4 @@
 
 ## GitHub Pages
 
-此專案是靜態網站。將 repo 的 GitHub Pages source 設為 **GitHub Actions**，即可由 `.github/workflows/pages.yml` 部署。
+此專案是靜態網站。將 repo 的 GitHub Pages source 設為 **Deploy from a branch**，選擇 `main` 分支的 `/ (root)` 資料夾即可發布。
