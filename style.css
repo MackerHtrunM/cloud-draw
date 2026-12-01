@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --ink: #101611;
-  --panel: #171f19;
-  --panel-raised: #202a21;
-  --line: #354338;
-  --muted: #98a396;
-  --paper: #f1f2e9;
-  --mint: #c2f078;
-  --lilac: #c5b2ff;
+  --ink: #0c160f;
+  --panel: #142219;
+  --panel-raised: #1c3021;
+  --line: #304a36;
+  --muted: #9daa97;
+  --paper: #f1f3e9;
+  --mint: #a7e66f;
+  --lilac: #e8c76b;
   --font: "Noto Sans TC", system-ui, sans-serif;
 }
 
@@ -43,16 +43,14 @@ h1 > span:first-of-type { color: var(--mint); }
 .title-star { position: absolute; color: var(--lilac); font-size: 20px; margin: 13px 0 0 11px; }
 .intro-copy { margin: 20px 0 0; color: #adb6aa; font-size: 14px; line-height: 1.9; }
 .draw-stage { height: 280px; max-width: 520px; position: relative; display: grid; place-items: center; margin: 8px 0 0; }
-.cloud-card { position: relative; z-index: 1; width: 231px; min-height: 196px; padding: 23px 16px 20px; border: 1px solid rgba(231, 240, 223, .19); border-radius: 46% 54% 47% 53% / 55% 49% 51% 45%; background: linear-gradient(150deg, #f6f8ee, #dce6d2); color: #1c271c; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 22px 70px rgba(0,0,0,.35), inset -10px -12px 30px rgba(101, 132, 93, .13); transition: transform .35s ease, filter .35s ease; }
-.cloud-card::before, .cloud-card::after { content: ""; position: absolute; z-index: -1; background: linear-gradient(150deg, #f6f8ee, #dce6d2); border: 1px solid rgba(231, 240, 223, .17); }
-.cloud-card::before { width: 100px; height: 100px; border-radius: 50%; top: -13px; left: 25px; }
-.cloud-card::after { width: 115px; height: 112px; border-radius: 50%; top: -5px; right: 15px; }
-.cloud-card.is-drawing { animation: float .45s ease-in-out infinite alternate; filter: saturate(1.2); }
-.cloud-card.is-winner { transform: translateY(-5px) rotate(-2deg); }
-.card-kicker { color: #66745f; font-size: 8px; letter-spacing: .16em; }
-.cloud-emoji { font-size: 34px; line-height: 1.35; margin-top: 2px; filter: drop-shadow(0 5px 6px rgba(33,54,34,.12)); }
+.leaf-card { position: relative; z-index: 1; width: 238px; min-height: 238px; padding: 25px 16px 22px; border: 1px solid rgba(196, 239, 155, .24); border-radius: 50%; background: radial-gradient(circle at 36% 28%, #254a2e, #14271b 68%); color: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 22px 70px rgba(0,0,0,.4), inset 0 0 40px rgba(98, 157, 75, .12), 0 0 0 8px rgba(112, 158, 81, .035); transition: transform .35s ease, filter .35s ease; }
+.leaf-card::before { content: ""; position: absolute; z-index: -1; inset: 9px; border: 1px solid rgba(196, 239, 155, .14); border-radius: 50%; }
+.leaf-card.is-drawing { animation: float .45s ease-in-out infinite alternate; filter: saturate(1.2); }
+.leaf-card.is-winner { transform: translateY(-5px) rotate(-2deg); }
+.card-kicker { color: #bfd4b3; font-size: 8px; letter-spacing: .16em; }
+.cannabis-leaf { width: 67px; height: 67px; margin: 7px 0 3px; color: var(--mint); filter: drop-shadow(0 5px 12px rgba(167,230,111,.2)); }
 .result-name { max-width: 185px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 27px; font-weight: 800; letter-spacing: -.04em; }
-.result-caption { margin-top: 3px; color: #697565; font-size: 11px; }
+.result-caption { margin-top: 3px; color: #b2c2ad; font-size: 11px; }
 .orbit { position: absolute; width: 255px; height: 255px; border: 1px solid rgba(190, 218, 173, .13); border-radius: 50%; }
 .orbit-two { width: 335px; height: 182px; border-color: rgba(196, 178, 255, .12); transform: rotate(-22deg); }
 .spark { position: absolute; color: var(--mint); }
@@ -123,8 +121,8 @@ h2 { margin: 0; font-size: 21px; letter-spacing: -.04em; }
   .top-note { font-size: 8px; }
   h1 { font-size: 52px; }
   .draw-stage { height: 247px; }
-  .cloud-card { transform: scale(.9); }
-  .cloud-card.is-winner { transform: scale(.9) translateY(-5px) rotate(-2deg); }
+  .leaf-card { transform: scale(.9); }
+  .leaf-card.is-winner { transform: scale(.9) translateY(-5px) rotate(-2deg); }
   .orbit { transform: scale(.84); }
   .orbit-two { transform: scale(.84) rotate(-22deg); }
   .people-panel { padding: 20px 16px; }

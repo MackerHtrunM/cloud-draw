@@ -1,5 +1,5 @@
-const defaultPeople = ["小葉", "雲朵", "阿岑"];
-const STORAGE_KEY = "cloud-draw-v1";
+const defaultPeople = ["小葉", "綠綠", "阿岑"];
+const STORAGE_KEY = "leaf-draw-v2";
 const peopleList = document.querySelector("#people-list");
 const historyList = document.querySelector("#history-list");
 const peopleCount = document.querySelector("#people-count");
@@ -35,7 +35,7 @@ function renderPeople() {
   if (!state.people.length) {
     const empty = document.createElement("p");
     empty.className = "list-empty";
-    empty.textContent = "名單有點空，先加一位朋友吧";
+    empty.textContent = "名單有點空，先加一位自願參與者吧";
     peopleList.append(empty);
     return;
   }
@@ -46,7 +46,7 @@ function renderPeople() {
     const avatar = document.createElement("span");
     avatar.className = "person-avatar";
     avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = name.trim().slice(0, 1) || "☁";
+    avatar.textContent = name.trim().slice(0, 1) || "✿";
     const label = document.createElement("span");
     label.className = "person-name";
     label.textContent = name;
@@ -62,7 +62,7 @@ function renderPeople() {
       state.people.splice(index, 1);
       saveState();
       renderPeople();
-      showToast(`已將 ${name} 移出雲朵名單`);
+      showToast(`已將 ${name} 移出派對名單`);
     });
     row.append(avatar, label, number, remove);
     peopleList.append(row);
@@ -105,7 +105,7 @@ function addPerson(rawName) {
   const name = rawName.trim();
   if (!name) return;
   if (state.people.some((person) => person.toLocaleLowerCase() === name.toLocaleLowerCase())) {
-    showToast("這位朋友已經在雲朵名單裡了");
+    showToast("這位朋友已經在派對名單裡了");
     return;
   }
   state.people.push(name);
@@ -126,18 +126,18 @@ function randomIndex(length) {
 function draw() {
   if (drawing) return;
   if (!state.people.length) {
-    showToast("先把一位朋友加進名單吧");
+    showToast("先加入一位自願參與者吧");
     document.querySelector("#name-input").focus();
     return;
   }
 
   drawing = true;
   drawButton.disabled = true;
-  drawButtonLabel.textContent = "雲朵飄呀飄…";
+  drawButtonLabel.textContent = "正在抽籤…";
   resultCard.classList.remove("is-winner");
   resultCard.classList.add("is-drawing");
-  resultKicker.textContent = "THE CLOUD IS THINKING";
-  resultCaption.textContent = "宇宙正在翻牌⋯";
+  resultKicker.textContent = "LEAF DRAW IN PROGRESS";
+  resultCaption.textContent = "隨機抽籤中⋯";
 
   let flickers = 0;
   const interval = setInterval(() => {
@@ -147,17 +147,17 @@ function draw() {
       clearInterval(interval);
       const winner = state.people[randomIndex(state.people.length)];
       resultName.textContent = winner;
-      resultKicker.textContent = "TODAY'S CLOUD PICK";
-      resultCaption.textContent = "幸運雲朵代表登場";
+      resultKicker.textContent = "TODAY'S LEAF PICK";
+      resultCaption.textContent = "本輪代表出爐；可自由跳過";
       resultCard.classList.remove("is-drawing");
       resultCard.classList.add("is-winner");
       state.history.unshift({ name: winner, time: new Intl.DateTimeFormat("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()) });
       state.history = state.history.slice(0, 8);
       saveState();
       renderHistory();
-      showToast(`恭喜 ${winner} 成為幸運雲朵代表！`);
+      showToast(`本輪代表：${winner}。結果僅供遊戲參考，可自由跳過。`);
       drawButton.disabled = false;
-      drawButtonLabel.textContent = "再抽一朵雲";
+      drawButtonLabel.textContent = "再抽一位代表";
       drawing = false;
     }
   }, 90);
@@ -184,12 +184,12 @@ document.querySelector("#reset-button").addEventListener("click", () => {
   saveState();
   renderPeople();
   renderHistory();
-  resultName.textContent = "等風來";
-  resultKicker.textContent = "YOUR CLOUD PICK";
-  resultCaption.textContent = "準備好了就抽一位";
+  resultName.textContent = "準備好了嗎？";
+  resultKicker.textContent = "YOUR LEAF PICK";
+  resultCaption.textContent = "本輪代表即將揭曉";
   resultCard.classList.remove("is-winner", "is-drawing");
-  drawButtonLabel.textContent = "抽一朵雲";
-  showToast("名單已回到預設的雲朵朋友");
+  drawButtonLabel.textContent = "抽一位代表";
+  showToast("名單已重設；請確認參與者都自願加入");
 });
 document.addEventListener("keydown", (event) => {
   if (event.code !== "Space" || event.repeat || event.target.matches("input, textarea, button")) return;
