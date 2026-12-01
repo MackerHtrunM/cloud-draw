@@ -3,83 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111411" />
-    <meta name="description" content="以大麻葉為主題的自願派對抽籤小工具；抽籤結果只是遊戲，不代表必須使用。" />
-    <title>葉派對 Leaf Draw</title>
+    <meta name="theme-color" content="#131209" />
+    <meta name="description" content="大麻派對抽籤工具。整理自願參與者，隨機抽出本輪代表；參與與否由每個人自行決定。" />
+    <meta property="og:title" content="大麻派對抽籤" />
+    <meta property="og:description" content="整理自願參與者，隨機抽出本輪代表。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://mackerhtrunm.github.io/cloud-draw/og-image.svg" />
+    <title>大麻派對抽籤</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=3" />
-    <script src="app.js?v=3" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script src="app.js?v=4" defer></script>
   </head>
   <body>
-    <main class="app-shell">
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
+    <div class="app-shell" id="top">
       <header class="topbar">
-        <a class="brand" href="#top" aria-label="葉派對首頁">
+        <a class="brand title-4" href="#top" aria-label="回到大麻派對抽籤首頁">
           <span class="brand-mark" aria-hidden="true">LD</span>
-          <span>LEAF<span class="brand-light"> / DRAW</span></span>
+          <span>Leaf / Draw</span>
         </a>
-        <span class="top-note"><span class="live-dot"></span> JUST FOR FUN · 18+</span>
+        <p class="top-note caption-4">娛樂抽籤　·　18+</p>
       </header>
 
-      <section class="game-layout" id="top" aria-labelledby="page-title">
-        <div class="intro-column">
-          <p class="eyebrow"><span>01</span> LEAF PARTY RANDOMIZER</p>
-          <h1 id="page-title">大麻派對<br /><span>抽籤輪盤</span></h1>
-          <p class="intro-copy">把自願參與的名字放進名單，交給一點點隨機。<br />抽出本輪代表；結果只是遊戲，任何人都可以跳過。</p>
+      <main id="main-content">
+        <section class="game-layout" aria-labelledby="page-title">
+          <div class="intro-column">
+            <p class="eyebrow caption-4">派對抽籤　／　01</p>
+            <h1 id="page-title" class="heading-1">大麻派對<br /><span class="heading-gradient">抽籤</span></h1>
+            <p class="intro-copy body-6">整理自願參與的名單，隨機抽出本輪代表。<br />抽籤結果只是遊戲，每個人都可以跳過。</p>
+            <p class="privacy-note caption-4">名單與紀錄只存在目前瀏覽器。</p>
 
-          <div class="draw-stage" aria-live="polite" aria-atomic="true">
-            <div class="leaf-card" id="result-card">
-              <span class="card-kicker" id="result-kicker">YOUR LEAF PICK</span>
-              <svg class="cannabis-leaf" aria-hidden="true" viewBox="0 0 100 100" role="presentation">
-                <path d="M50 4C57 17 58 29 54 42L50 51 46 42C42 29 43 17 50 4ZM13 15C28 19 39 28 46 42L48 52 39 48C25 42 17 31 13 15ZM87 15C83 31 75 42 61 48L52 52 54 42C61 28 72 19 87 15ZM2 43C18 42 32 47 43 57L48 64 38 63C22 61 10 54 2 43ZM98 43C90 54 78 61 62 63L52 64 57 57C68 47 82 42 98 43ZM25 75C33 63 43 57 50 55 57 57 67 63 75 75 66 72 60 72 55 75L50 91 45 75C40 72 34 72 25 75Z" fill="currentColor"/>
-                <path d="M50 89V59M50 67 37 53M50 67 63 53" fill="none" stroke="#143522" stroke-linecap="round" stroke-width="3"/>
-              </svg>
-              <span class="result-name" id="result-name">準備好了嗎？</span>
-              <span class="result-caption" id="result-caption">本輪代表即將揭曉</span>
+            <div class="result-panel" aria-live="polite" aria-atomic="true">
+              <p class="result-label caption-4" id="result-kicker">本輪抽選</p>
+              <p class="result-name heading-3" id="result-name">等待抽籤</p>
+              <p class="result-caption body-6" id="result-caption">加入願意參與的人，再開始抽選。</p>
             </div>
+
+            <button class="draw-button button-md" id="draw-button" type="button">
+              <span id="draw-button-label">抽出本輪代表</span>
+              <span class="draw-button-hint caption-5">Space</span>
+            </button>
+            <p class="draw-footnote caption-4">抽到代表不等於有義務參與。</p>
           </div>
 
-          <button class="draw-button" id="draw-button" type="button">
-            <span id="draw-button-label">抽一位代表</span>
-            <span class="draw-button-hint">SPACE</span>
-          </button>
-          <p class="draw-footnote">公平隨機 · 自願參與 · 隨時可以跳過</p>
-        </div>
-
-        <aside class="people-panel" aria-labelledby="people-title">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow panel-eyebrow"><span>02</span> LEAF CREW</p>
-              <h2 id="people-title">派對名單 <span id="people-count">03</span></h2>
+          <aside class="people-panel" aria-labelledby="people-title">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow caption-4">參與者　／　02</p>
+                <h2 id="people-title" class="heading-5">派對名單 <span id="people-count" class="count caption-4">00</span></h2>
+              </div>
+              <button class="text-button button-sm" id="clear-history" type="button" title="清除抽籤紀錄">清除紀錄</button>
             </div>
-            <button class="text-button" id="clear-history" type="button" title="清除抽籤紀錄">清除紀錄</button>
-          </div>
 
-          <form class="add-form" id="add-form">
-            <label class="sr-only" for="name-input">輸入一個名字</label>
-            <input id="name-input" name="name" type="text" maxlength="24" placeholder="加一位自願參與者⋯" autocomplete="off" />
-            <button type="submit" aria-label="加入名單">＋</button>
-          </form>
-          <div class="people-list" id="people-list" aria-label="參與抽籤的人"></div>
+            <form class="add-form" id="add-form">
+              <label class="sr-only" for="name-input">參與者名字</label>
+              <input class="name-input body-6" id="name-input" name="name" type="text" maxlength="24" placeholder="輸入自願參與者" autocomplete="off" required />
+              <button class="add-button button-sm" type="submit">加入</button>
+            </form>
+            <div class="people-list" id="people-list" aria-label="參與抽籤的人"></div>
 
-          <div class="panel-rule"></div>
-          <div class="history-head">
-            <h3>最近抽籤</h3>
-            <span class="history-label">DRAW LOG</span>
-          </div>
-          <ol class="history-list" id="history-list">
-            <li class="history-empty">抽過的名字會出現在這裡</li>
-          </ol>
-          <button class="reset-button" id="reset-button" type="button">重新開始</button>
-        </aside>
-      </section>
+            <div class="panel-rule"></div>
+            <div class="history-head">
+              <h3 class="title-3">抽籤紀錄</h3>
+              <span class="history-label caption-5">Draw history</span>
+            </div>
+            <ol class="history-list" id="history-list">
+              <li class="history-empty body-6">還沒有抽籤紀錄。</li>
+            </ol>
+            <button class="reset-button button-sm" id="reset-button" type="button">重新開始</button>
+          </aside>
+        </section>
+
+        <section class="tagline-section" aria-label="參與原則">
+          <h2 class="tagline heading-2">
+            <span class="reveal-token reveal-1">隨機只負責</span><span class="reveal-token reveal-2">抽選結果。</span><br />
+            <span class="reveal-token reveal-3">參與始終</span><span class="reveal-token reveal-4">由你決定。</span>
+          </h2>
+          <p class="tagline-note body-6">僅限符合當地法律與年齡限制的成年人，自願參與。</p>
+        </section>
+      </main>
 
       <footer class="footer">
-        <span>抽到代表只是遊戲；符合當地法律與年齡限制，自願參與。</span>
-        <span class="footer-note">CANNABIS THEMED PARTY DRAW · 2026</span>
+        <p class="footer-note caption-5">此頁不提供取得或使用建議。名單不會傳送到伺服器。</p>
+        <p class="footer-brand caption-5">Leaf / Draw　·　2026</p>
       </footer>
-    </main>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <div class="toast caption-4" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

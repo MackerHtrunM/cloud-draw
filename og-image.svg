@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#131209" />
+  <path d="M96 92H1104" stroke="#313131" />
+  <rect x="96" y="48" width="40" height="40" fill="none" stroke="#9b9b9b" />
+  <text x="116" y="74" text-anchor="middle" fill="#fff" font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="600">LD</text>
+  <text x="160" y="74" fill="#fff" font-family="Manrope,system-ui,sans-serif" font-size="16" font-weight="600" letter-spacing="1">LEAF / DRAW</text>
+  <text x="96" y="272" fill="#fff" font-family="Manrope,system-ui,sans-serif" font-size="72" font-weight="600" letter-spacing="-3">大麻派對</text>
+  <text x="96" y="366" fill="#9b9b9b" font-family="Manrope,system-ui,sans-serif" font-size="72" font-weight="600" letter-spacing="-3">抽籤</text>
+  <text x="96" y="438" fill="#9b9b9b" font-family="Manrope,system-ui,sans-serif" font-size="22">整理自願參與的名單，隨機抽出本輪代表。</text>
+  <path d="M96 510H1104" stroke="#313131" />
+  <text x="96" y="554" fill="#9b9b9b" font-family="Manrope,system-ui,sans-serif" font-size="15">娛樂抽籤　·　18+</text>
+</svg>
