@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101611" />
+    <meta name="description" content="一個以雲朵、葉片和隨機運氣為靈感的派對抽籤小工具。" />
+    <title>雲端抽抽 Cloud Draw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="雲端抽抽首頁">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>CLOUD<span class="brand-light">DRAW</span></span>
+        </a>
+        <span class="top-note"><span class="live-dot"></span> JUST FOR FUN</span>
+      </header>
+
+      <section class="game-layout" id="top" aria-labelledby="page-title">
+        <div class="intro-column">
+          <p class="eyebrow"><span>01</span> THE FRIENDLY RANDOMIZER</p>
+          <h1 id="page-title">今天的<br /><span>幸運雲朵</span><span class="title-star" aria-hidden="true">✳</span></h1>
+          <p class="intro-copy">把名字放進雲裡，交給一點點宇宙隨機。<br />抽到的是今天的「雲朵代表」，一切都可以自由選擇。</p>
+
+          <div class="draw-stage" aria-live="polite" aria-atomic="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="cloud-card" id="result-card">
+              <span class="card-kicker" id="result-kicker">YOUR CLOUD PICK</span>
+              <span class="cloud-emoji" aria-hidden="true">☁️</span>
+              <span class="result-name" id="result-name">等風來</span>
+              <span class="result-caption" id="result-caption">準備好了就抽一位</span>
+            </div>
+            <span class="spark spark-a" aria-hidden="true">✦</span>
+            <span class="spark spark-b" aria-hidden="true">·</span>
+            <span class="spark spark-c" aria-hidden="true">✧</span>
+          </div>
+
+          <button class="draw-button" id="draw-button" type="button">
+            <span class="draw-button-icon" aria-hidden="true">✳</span>
+            <span id="draw-button-label">抽一朵雲</span>
+            <span class="draw-button-hint">SPACE</span>
+          </button>
+          <p class="draw-footnote">公平隨機 · 不記名 · 隨時可以跳過</p>
+        </div>
+
+        <aside class="people-panel" aria-labelledby="people-title">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow panel-eyebrow"><span>02</span> CLOUD CREW</p>
+              <h2 id="people-title">雲朵名單 <span id="people-count">03</span></h2>
+            </div>
+            <button class="text-button" id="clear-history" type="button" title="清除抽籤紀錄">清除紀錄</button>
+          </div>
+
+          <form class="add-form" id="add-form">
+            <label class="sr-only" for="name-input">輸入一個名字</label>
+            <input id="name-input" name="name" type="text" maxlength="24" placeholder="加一位朋友⋯" autocomplete="off" />
+            <button type="submit" aria-label="加入名單">＋</button>
+          </form>
+          <div class="people-list" id="people-list" aria-label="參與抽籤的人"></div>
+
+          <div class="panel-rule"></div>
+          <div class="history-head">
+            <h3>最近的雲 <span aria-hidden="true">↘</span></h3>
+            <span class="history-label">DRAW LOG</span>
+          </div>
+          <ol class="history-list" id="history-list">
+            <li class="history-empty">抽過的名字會出現在這裡</li>
+          </ol>
+          <button class="reset-button" id="reset-button" type="button">↺　重新開始</button>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>雲朵不催你，今天也不用趕。</span>
+        <span class="footer-note">AN ABSTRACT PARTY DRAW · 2026</span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
